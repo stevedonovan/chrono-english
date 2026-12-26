@@ -223,13 +223,7 @@ impl Skip {
                 // Our new month number
                 let month = month + delta;
                 // Which may run over to the next year and so forth
-                let (year, month) = if month >= 0 {
-                    (year + month / 12, month % 12 + 1)
-                } else {
-                    // TODO: What the heck is pmm?
-                    let pmm = 12 - month;
-                    (year - pmm / 12, 12 - pmm % 12 + 1)
-                };
+                let (year, month) = (year + month.div_euclid(12), month.rem_euclid(12) + 1);
                 // let chrono work out if the result makes sense
                 let mut date = base
                     .timezone()

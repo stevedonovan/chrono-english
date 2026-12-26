@@ -335,6 +335,25 @@ mod tests {
     }
 
     #[test]
+    fn months_back_to_january() {
+        let base = parse_date_string("2026-01-15 11:00", Utc::now(), Dialect::Uk).unwrap();
+        for (text, expected) in [
+            ("1 year ago", "2025-01-15T00:00:00+00:00"),
+            ("-2 years", "2024-01-15T00:00:00+00:00"),
+            ("1 month ago", "2025-12-15T00:00:00+00:00"),
+            ("11 months ago", "2025-02-15T00:00:00+00:00"),
+            ("12 months ago", "2025-01-15T00:00:00+00:00"),
+            ("13 months ago", "2024-12-15T00:00:00+00:00"),
+        ] {
+            assert_eq!(
+                display(parse_date_string(text, base, Dialect::Uk)),
+                expected,
+                "{text}"
+            );
+        }
+    }
+
+    #[test]
     fn date_first() {
         let base = parse_date_string("2018-03-21 11:00", Utc::now(), Dialect::Uk).unwrap();
 
